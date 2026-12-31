@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Safe withdrawal rate calculator</title>
+<title>Safe Spending Rate Calculator</title>
 <meta name="claude:search" content="An interactive retirement calculator for the 4% rule. Sliders set portfolio, years, stock mix, fees, Social Security, pensions and guardrails, and every past U.S. retirement since 1871 is replayed to find a safe withdrawal rate. Bar, line, waterfall and heat map charts on white with deep teal and vermilion.">
 <meta name="description" content="Test a retirement spending plan against every U.S. retirement since 1871. Adjust stocks, fees, Social Security, guardrails and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,7 @@ svg[tabindex]{cursor:crosshair;touch-action:pan-y}.busy{opacity:.45;transition:o
 <div><h3>Why do other studies give a different number?</h3><p>Some, such as Morningstar’s annual research, simulate from forecasts of future returns instead of replaying the past, and accept a chance of success below 100%. Data and timing choices also matter: taking money at the start of each year instead of the end lowers the classic result here by about a tenth of a point.</p></div>
 <div><h3>Where does the data come from?</h3><p>Monthly stock prices, dividends, inflation, 10-year Treasury yields and CAPE come from Robert Shiller’s U.S. market data, January 1871 to September 2026, by way of the open DataHub S&amp;P 500 dataset. CAPE starts in 1881, so earlier retirees drop out when you filter by valuation. The intermediate bond option uses Aswath Damodaran’s calendar-year returns, 1928 to 2025, as half 10-year Treasuries and half 3-month T-bills.</p></div>
 </div></div></section>
-<footer><div class="wrap"><p>For education only. This is not financial, tax or investment advice. Past returns don’t predict future ones, and the future could be worse than anything in this record. Consider talking to a qualified adviser before you set your spending.</p></div></footer>
+<footer><div class="wrap"><p>For education only. This is not financial, tax or investment advice. Past returns don’t predict future ones, and the future could be worse than anything in this record. Consider talking to a qualified adviser before you set your spending. Financial asset returns and CPI last updated October 2026. </p></div></footer>
 <div id="mini" aria-hidden="true"><span id="miniL"></span><span id="miniR"></span></div><div id="tip" role="status"></div>
 
 <!-- Market data. To update: append months to price, div, cpi, gs10 and cape (the last month needs only price, cpi and gs10), and years to annual as [year, stocks, 3-month bills, 10-year Treasuries]. -->
