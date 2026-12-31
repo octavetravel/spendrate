@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Safe Spending Rate Calculator</title>
-<meta name="claude:search" content="An interactive retirement calculator for the 4% rule. Sliders set portfolio, years, stock mix, fees, Social Security, pensions and guardrails, and every past U.S. retirement since 1871 is replayed to find a safe withdrawal rate. Bar, line, waterfall and heat map charts on white with deep teal and vermilion.">
+<meta name="claude:search" content="An interactive retirement calculator for the 4% rule. Sliders set portfolio, years, stock mix, fees, Social Security, pensions and guardrails, and every past U.S. retirement since 1871 is replayed to find a safe spending rate. Bar, line, waterfall and heat map charts on white with deep teal and vermilion.">
 <meta name="description" content="Test a retirement spending plan against every U.S. retirement since 1871. Adjust stocks, fees, Social Security, guardrails and more.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 @media(max-width:560px){#head{padding:20px}#head .top{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main class="wrap">
-<section id="head" aria-live="polite"><p id="kind">Your safe withdrawal rate</p>
+<section id="head" aria-live="polite"><p id="kind">Your safe spending rate</p>
 <div class="top"><div id="rate" class="big"></div><div><p id="dollars"></p><p id="versus"></p></div></div>
 <div id="scale" aria-hidden="true"></div><p id="incomeNote" hidden></p><p id="capNote" hidden></p></section>
 
@@ -301,7 +301,7 @@ incF:[
  range('tmpLast','Last year you get it',1,40,1,yr,'',inc('tmp')),
  seg('tmpCola','Raises on this income',[[false,'None'],[true,'With inflation']],'',inc('tmp'))],
 guardF:[
- seg('guard','Adjust spending to the market',[[false,'Off'],[true,'On']],'Take a pay cut when your withdrawal rate climbs too far, and a raise when it falls. You can start higher in return. Based on the core Guyton-Klinger rules.'),
+ seg('guard','Adjust spending to the market',[[false,'Off'],[true,'On']],'Take a pay cut when your spending rate climbs too far, and a raise when it falls. You can start higher in return. Based on the core Guyton-Klinger rules.'),
  range('width','Guardrail width',10,50,1,v=>'±'+v+'%','How far your rate can drift before you act.',p=>p.guard),
  range('step','Size of each change',5,25,1,v=>v+'%','',p=>p.guard),
  range('floor','Deepest cut you’d accept',0,50,1,v=>v+'%','Spending never falls further than this below plan.',p=>p.guard)],
@@ -384,7 +384,7 @@ function update(){
 }
 function head(){
   const {S,rate}=R,I=hasInc(),base=I?E.safe({...P,ss:0,pen:0,tmp:0})/P.portfolio:rate,d=base-.04;
-  $('kind').textContent=I?'Your safe spending rate, counting other income':'Your safe withdrawal rate';
+  $('kind').textContent=I?'Your safe spending rate, counting other income':'Your safe spending rate';
   $('rate').textContent=pc(rate);$('dollars').textContent=`${usd(S)} in year one, or ${usd(S/12)} a month`;
   const cmp=Math.abs(d)<.00005?'the same as the 4% rule':`${Math.abs(d*100).toFixed(2)} points ${d<0?'below':'above'} the 4% rule`;
   $('versus').textContent=I?`Without the other income: ${pc(base)}, ${cmp}.`:cmp[0].toUpperCase()+cmp.slice(1)+(Math.abs(d)<.00005?'':` (${d<0?'−':'+'}${usd(Math.abs(d*P.portfolio))} a year)`);
